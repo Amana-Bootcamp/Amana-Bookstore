@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
 
 /* Override dark mode to ensure light theme */
 @media (prefers-color-scheme: dark) {
@@ -10,4 +11,11 @@
 /* Ensure light background without conflicting with Tailwind */
 html {
   background-color: #f9fafb;
+}
+html, body {
+  font-family: var(--font-playfair, serif);}
+
+@theme inline {
+  --color-blue-600: #554de8;
+  --color-blue-700: #4338ca;
 }

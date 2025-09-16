@@ -103,7 +103,7 @@ const Pagination: React.FC<PaginationProps> = ({
                   onClick={() => onPageChange(page as number)}
                   className={`px-3 py-2 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
                     currentPage === page
-                      ? 'bg-blue-600 text-white border-blue-600'
+                      ? 'bg-blue-800 text-white border-blue-800'
                       : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
                   }`}
                   aria-label={`Go to page ${page}`}
@@ -137,11 +137,13 @@ const Pagination: React.FC<PaginationProps> = ({
         <select
           value={itemsPerPage}
           onChange={(e) => {
-            // Reset to page 1 when changing items per page
-            onPageChange(1);
-            // The parent component should handle the itemsPerPage change
+            const newItemsPerPage = Number(e.target.value);
+            if (onItemsPerPageChange) {
+              onItemsPerPageChange(newItemsPerPage);
+            }
+            // onPageChange(1);
           }}
-          className="px-2 py-1 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-2 py-1 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
         >
           <option value={8}>8</option>
           <option value={12}>12</option>

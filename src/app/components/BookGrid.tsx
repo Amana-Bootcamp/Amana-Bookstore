@@ -22,12 +22,15 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
   const [featuredCarouselIndex, setFeaturedCarouselIndex] = useState(0);
 
   // Memoize featured books to prevent re-calculation on every render
-  const featuredBooks = useMemo(() => books.filter(book => book.featured), [books]);
+  const featuredBooks = useMemo(
+    () => books.filter((book) => book.featured),
+    [books],
+  );
 
   // Carousel settings for featured books
   const booksPerPage = 4;
   const totalFeaturedPages = Math.ceil(featuredBooks.length / booksPerPage);
-  
+
   // Get current featured books to display
   const currentFeaturedBooks = useMemo(() => {
     const startIndex = featuredCarouselIndex * booksPerPage;
@@ -37,14 +40,14 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
 
   // Carousel navigation functions
   const goToPreviousFeatured = () => {
-    setFeaturedCarouselIndex(prev => 
-      prev === 0 ? totalFeaturedPages - 1 : prev - 1
+    setFeaturedCarouselIndex((prev) =>
+      prev === 0 ? totalFeaturedPages - 1 : prev - 1,
     );
   };
 
   const goToNextFeatured = () => {
-    setFeaturedCarouselIndex(prev => 
-      prev === totalFeaturedPages - 1 ? 0 : prev + 1
+    setFeaturedCarouselIndex((prev) =>
+      prev === totalFeaturedPages - 1 ? 0 : prev + 1,
     );
   };
 
@@ -54,19 +57,19 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
 
   // Get all unique genres for the filter dropdown
   const genres = useMemo(() => {
-    const allGenres = books.flatMap(book => book.genre);
+    const allGenres = books.flatMap((book) => book.genre);
     return ['All', ...new Set(allGenres)];
   }, [books]);
 
   // Filter and sort books based on search query, selected genre, and sorting options
   const filteredAndSortedBooks = useMemo(() => {
     // First filter the books
-    const filtered = books.filter(book => {
-      const matchesSearch = 
+    const filtered = books.filter((book) => {
+      const matchesSearch =
         book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         book.author.toLowerCase().includes(searchQuery.toLowerCase());
-      
-      const matchesGenre = 
+
+      const matchesGenre =
         selectedGenre === 'All' || book.genre.includes(selectedGenre);
 
       return matchesSearch && matchesGenre;
@@ -84,7 +87,9 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
           comparison = a.author.localeCompare(b.author);
           break;
         case 'datePublished':
-          comparison = new Date(a.datePublished).getTime() - new Date(b.datePublished).getTime();
+          comparison =
+            new Date(a.datePublished).getTime() -
+            new Date(b.datePublished).getTime();
           break;
         case 'rating':
           comparison = a.rating - b.rating;
@@ -135,7 +140,7 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
       {/* Featured Books Section */}
       <section className="mb-12">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-3xl font-bold text-gray-800">Featured Books</h2>
+          <h2 className=" text-3xl font-bold text-blue-900">Featured Books</h2>
           {totalFeaturedPages > 1 && (
             <div className="flex items-center gap-4">
               {/* Carousel Indicators */}
@@ -145,15 +150,15 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
                     key={index}
                     onClick={() => goToFeaturedPage(index)}
                     className={`w-2 h-2 rounded-full transition-colors duration-200 cursor-pointer ${
-                      index === featuredCarouselIndex 
-                        ? 'bg-blue-600' 
+                      index === featuredCarouselIndex
+                        ? 'bg-blue-600'
                         : 'bg-gray-300 hover:bg-gray-400'
                     }`}
                     aria-label={`Go to featured books page ${index + 1}`}
                   />
                 ))}
               </div>
-              
+
               {/* Navigation Buttons */}
               <div className="flex gap-2">
                 <button
@@ -161,8 +166,18 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
                   className="p-2 rounded-full bg-white border border-gray-300 hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
                   aria-label="Previous featured books"
                 >
-                  <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  <svg
+                    className="w-4 h-4 text-gray-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
                   </svg>
                 </button>
                 <button
@@ -170,27 +185,42 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
                   className="p-2 rounded-full bg-white border border-gray-300 hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
                   aria-label="Next featured books"
                 >
-                  <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  <svg
+                    className="w-4 h-4 text-gray-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
               </div>
             </div>
           )}
         </div>
-        
+
         {/* Featured Books Carousel */}
         <div className="relative">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {currentFeaturedBooks.map(book => (
+            {currentFeaturedBooks.map((book) => (
               <BookCard key={book.id} book={book} onAddToCart={onAddToCart} />
             ))}
           </div>
-          
+
           {/* Show current page info */}
           {totalFeaturedPages > 1 && (
             <div className="text-center mt-4 text-sm text-gray-600">
-              Showing {featuredCarouselIndex * booksPerPage + 1} - {Math.min((featuredCarouselIndex + 1) * booksPerPage, featuredBooks.length)} of {featuredBooks.length} featured books
+              Showing {featuredCarouselIndex * booksPerPage + 1} -{' '}
+              {Math.min(
+                (featuredCarouselIndex + 1) * booksPerPage,
+                featuredBooks.length,
+              )}{' '}
+              of {featuredBooks.length} featured books
             </div>
           )}
         </div>
@@ -210,7 +240,10 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
             />
           </div>
           <div className="w-full md:w-1/4">
-            <label htmlFor="genreFilter" className="block text-sm font-medium text-gray-700 mb-2">
+            <label
+              htmlFor="genreFilter"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
               Filter by Genre:
             </label>
             <select
@@ -219,8 +252,10 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
               onChange={(e) => setSelectedGenre(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
             >
-              {genres.map(genre => (
-                <option key={genre} value={genre}>{genre}</option>
+              {genres.map((genre) => (
+                <option key={genre} value={genre}>
+                  {genre}
+                </option>
               ))}
             </select>
           </div>
@@ -234,7 +269,10 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
           <div className="flex items-center gap-4">
             {/* Sort By Dropdown */}
             <div className="flex items-center gap-2">
-              <label htmlFor="sortBy" className="text-sm text-gray-600 whitespace-nowrap">
+              <label
+                htmlFor="sortBy"
+                className="text-sm text-gray-600 whitespace-nowrap"
+              >
                 Sort by:
               </label>
               <select
@@ -256,19 +294,41 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
             <button
               onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
               className="flex items-center gap-1 px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer"
-              aria-label={`Sort ${sortOrder === 'asc' ? 'descending' : 'ascending'}`}
+              aria-label={`Sort ${
+                sortOrder === 'asc' ? 'descending' : 'ascending'
+              }`}
             >
               {sortOrder === 'asc' ? (
                 <>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 15l7-7 7 7"
+                    />
                   </svg>
                   <span>Asc</span>
                 </>
               ) : (
                 <>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
                   </svg>
                   <span>Desc</span>
                 </>
@@ -280,15 +340,19 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
 
       {/* All Books List */}
       <section>
-        <h2 className="text-3xl font-bold text-gray-800 mb-6">All Books</h2>
+        <h2 className="text-3xl font-bold text-blue-900 mb-6">All Books</h2>
         {filteredAndSortedBooks.length > 0 ? (
           <>
             <div className="space-y-3">
-              {paginatedBooks.map(book => (
-                <BookListItem key={book.id} book={book} onAddToCart={onAddToCart} />
+              {paginatedBooks.map((book) => (
+                <BookListItem
+                  key={book.id}
+                  book={book}
+                  onAddToCart={onAddToCart}
+                />
               ))}
             </div>
-            
+
             {/* Pagination */}
             <Pagination
               currentPage={currentPage}
@@ -296,10 +360,13 @@ const BookGrid: React.FC<BookGridProps> = ({ books, onAddToCart }) => {
               onPageChange={handlePageChange}
               itemsPerPage={itemsPerPage}
               totalItems={filteredAndSortedBooks.length}
+              onItemsPerPageChange={handleItemsPerPageChange}
             />
           </>
         ) : (
-          <p className="text-center text-gray-500 text-lg">No books found matching your criteria.</p>
+          <p className="text-center text-gray-500 text-lg">
+            No books found matching your criteria.
+          </p>
         )}
       </section>
     </div>
